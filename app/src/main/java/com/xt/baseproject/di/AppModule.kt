@@ -1,9 +1,14 @@
 package com.xt.baseproject.di
 
+import com.xt.baseproject.di.initializer.AppInitializer
+import com.xt.baseproject.di.initializer.FirebaseInitializer
+import com.xt.baseproject.di.initializer.TimberInitializer
+import dagger.Binds
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import dagger.multibindings.IntoSet
 import javax.inject.Singleton
 
 @Module
@@ -19,6 +24,19 @@ object AppModule {
         verCode = 7261
     )
 
+}
+
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class InitializerModule {
+
+    @Binds
+    @IntoSet
+    abstract fun provideFirebaseInitializer(initializer: FirebaseInitializer): AppInitializer
+
+    @Binds
+    @IntoSet
+    abstract fun provideTimberInitializer(initializer: TimberInitializer): AppInitializer
 }
 
 data class AppBuildConfig(

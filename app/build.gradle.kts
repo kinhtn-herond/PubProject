@@ -41,6 +41,7 @@ android {
         }
     }
     buildFeatures {
+        buildConfig = true
         compose = true
     }
 }
@@ -98,6 +99,9 @@ dependencies {
 
     // Image Loading
     implementation(libs.coil.compose)
+
+    //Logger
+    implementation(libs.timber)
 
     // Testing
     testImplementation(libs.junit)
