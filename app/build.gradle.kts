@@ -46,6 +46,14 @@ android {
     }
 }
 
+// Move the compiler argument to the new, recommended location.
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    compilerOptions {
+        // Add your specific compiler flag here.
+        freeCompilerArgs.addAll("-XXLanguage:+PropertyParamAnnotationDefaultTargetMode")
+    }
+}
+
 dependencies {
     // Core & Compose
     implementation(libs.androidx.core.ktx)

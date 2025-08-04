@@ -1,8 +1,6 @@
 package com.xt.baseproject
 
 import android.app.Application
-import com.google.firebase.FirebaseApp
-import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.xt.baseproject.di.initializer.AppInitializer
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
