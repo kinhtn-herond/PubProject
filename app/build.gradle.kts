@@ -111,6 +111,9 @@ dependencies {
     //Logger
     implementation(libs.timber)
 
+    //Splash
+    implementation(libs.core.splashscreen)
+
     // Testing
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

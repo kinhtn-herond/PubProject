@@ -6,15 +6,17 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import com.xt.baseproject.domain.repository.PreferenceDataStore
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.runBlocking
 import javax.inject.Inject
 
 class PreferenceDataStoreImpl @Inject constructor(
-    private val dataStore: DataStore<Preferences>
+    private val dataStore: DataStore<Preferences>,
 ) : PreferenceDataStore {
 
     override fun <T> flow(key: Preferences.Key<T>): Flow<T?> = dataStore.data
@@ -31,16 +33,25 @@ class PreferenceDataStoreImpl @Inject constructor(
             prefs[key]
         }.distinctUntilChanged()
 
-    override suspend fun <T> get(key: Preferences.Key<T>, default: T): T {
+    override fun <T> get(key: Preferences.Key<T>, default: T): T = runBlocking(Dispatchers.IO) {
         // Read the value from the first snapshot of the data
         val preferences = dataStore.data.firstOrNull()
-        return preferences?.get(key) ?: default
+        return@runBlocking preferences?.get(key) ?: default
     }
 
-    override suspend fun <T> set(key: Preferences.Key<T>, value: T) {
+    override fun <T> set(key: Preferences.Key<T>, value: T): Unit = runBlocking(Dispatchers.IO) {
         // Use the suspending 'edit' function to safely update the data
         dataStore.edit { prefs ->
             prefs[key] = value
+        }
+    }
+
+    override suspend fun <T> setValue(
+        key: Preferences.Key<T>,
+        value: T,
+    ) {
+        dataStore.edit { preferences ->
+            preferences[key] = value
         }
     }
 
@@ -52,6 +63,17 @@ class PreferenceDataStoreImpl @Inject constructor(
 
     override suspend fun clear() {
         dataStore.edit { it.clear() }
+    }
+
+    // A private extension function to reuse the error handling logic.
+    private fun Flow<Preferences>.handleErrors(): Flow<Preferences> {
+        return this.catch { exception ->
+            if (exception is IOException) {
+                emit(emptyPreferences())
+            } else {
+                throw exception
+            }
+        }
     }
 
 }

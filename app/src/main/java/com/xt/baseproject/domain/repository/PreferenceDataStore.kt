@@ -13,13 +13,15 @@ interface PreferenceDataStore {
      * Reads a single value from DataStore.
      * This is a suspend function to perform I/O asynchronously.
      */
-    suspend fun <T> get(key: Preferences.Key<T>, default: T): T
+    fun <T> get(key: Preferences.Key<T>, default: T): T
 
     /**
      * Writes a value to DataStore.
      * This is a suspend function to perform I/O asynchronously.
      */
-    suspend fun <T> set(key: Preferences.Key<T>, value: T)
+    fun <T> set(key: Preferences.Key<T>, value: T)
+
+    suspend fun <T> setValue(key: Preferences.Key<T>, value: T)
 
     /**
      * Removes a key from DataStore.

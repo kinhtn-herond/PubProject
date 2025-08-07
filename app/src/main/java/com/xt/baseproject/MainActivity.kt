@@ -4,44 +4,45 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.activity.viewModels
+import androidx.compose.runtime.getValue
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.compose.rememberNavController
+import com.xt.baseproject.presentation.MainViewModel
+import com.xt.baseproject.presentation.StartupDestination
+import com.xt.baseproject.presentation.navigation.AppNavHost
 import com.xt.baseproject.presentation.theme.BaseProjectTheme
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
+    private val viewModel: MainViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
+
         enableEdgeToEdge()
+
+        // This is the key to a seamless transition.
+        splashScreen.setKeepOnScreenCondition {
+            viewModel.startupDestination.value == StartupDestination.Loading
+        }
+
         setContent {
             BaseProjectTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
+                val destination by viewModel.startupDestination.collectAsStateWithLifecycle()
+
+                if (destination is StartupDestination.Destination) {
+                    val navController = rememberNavController()
+                    AppNavHost(
+                        navController = navController,
+                        startDestination = (destination as StartupDestination.Destination).route
                     )
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    BaseProjectTheme {
-        Greeting("Android")
     }
 }

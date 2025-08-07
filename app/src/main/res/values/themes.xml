@@ -2,4 +2,12 @@
 <resources>
 
     <style name="Theme.BaseProject" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.BaseProject.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#FFFFFF</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_widget_backup</item>
+        <item name="windowSplashScreenAnimationDuration">500</item>
+        <item name="postSplashScreenTheme">@style/Theme.BaseProject</item>
+    </style>
+
 </resources>
