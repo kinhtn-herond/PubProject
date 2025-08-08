@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
+import timber.log.Timber
 import javax.inject.Inject
 
 class PreferenceDataStoreImpl @Inject constructor(
@@ -46,12 +47,22 @@ class PreferenceDataStoreImpl @Inject constructor(
         }
     }
 
+    /**
+     * A private, reusable, and robust helper to set a value in DataStore.
+     * It includes centralized error handling for all write operations.
+     * @param key The Preferences.Key for the value.
+     * @param value The value to save.
+     */
     override suspend fun <T> setValue(
         key: Preferences.Key<T>,
         value: T,
     ) {
-        dataStore.edit { preferences ->
-            preferences[key] = value
+        try {
+            dataStore.edit { preferences ->
+                preferences[key] = value
+            }
+        } catch (e: IOException) {
+            Timber.e(e, "Error writing to DataStore for key: ${key.name}")
         }
     }
 

@@ -2,7 +2,7 @@ package com.xt.baseproject.presentation.feature_language
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.xt.baseproject.domain.datastore.AppDataStore
+import com.xt.baseproject.presentation.common.LanguageManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -11,7 +11,7 @@ import javax.inject.Inject
 class LanguageViewModel
 @Inject
 constructor(
-    private val dataStore: AppDataStore
+    private val languageManager: LanguageManager
 ) : ViewModel() {
 
     /**
@@ -20,7 +20,7 @@ constructor(
      */
     fun onLanguageSelected(languageCode: String) {
         viewModelScope.launch {
-            dataStore.saveSelectedLanguage(languageCode)
+            languageManager.changeLanguage(languageTag = languageCode)
         }
     }
 }

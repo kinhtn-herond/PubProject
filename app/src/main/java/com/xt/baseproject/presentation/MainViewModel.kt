@@ -8,17 +8,18 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
 @HiltViewModel
 class MainViewModel @Inject constructor(
-    appDataStore: AppDataStore,
+    dataStore: AppDataStore,
 ) : ViewModel() {
 
     val startupDestination: StateFlow<StartupDestination> = combine(
-        flow = appDataStore.onboardingCompleted,
-        flow2 = appDataStore.selectedLanguage,
+        flow = dataStore.onboardingCompleted,
+        flow2 = dataStore.selectedLanguage,
     ) { hasCompletedOnboarding, languageCode ->
         val route = when {
             // If the language code is null, the user hasn't chosen yet.
@@ -34,6 +35,15 @@ class MainViewModel @Inject constructor(
         started = SharingStarted.WhileSubscribed(5000),
         initialValue = StartupDestination.Loading // Start with a loading state
     )
+
+    // Provides the current language for the LocaleProvider
+    val currentLanguage: StateFlow<String> = dataStore.selectedLanguage
+        .map { it ?: "en" }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = "en"
+        )
 
 }
 

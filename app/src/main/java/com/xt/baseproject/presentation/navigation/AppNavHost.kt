@@ -64,7 +64,8 @@ fun AppNavHost(
             )
         ) { backStackEntry ->
             // Retrieve the argument safely
-            val noteId = backStackEntry.arguments?.getString(AppDestination.NoteDetail.ARG_NOTE_ID)
+            val noteId =
+                backStackEntry.arguments?.getString(AppDestination.NoteDetail.ARG_NOTE_ID)
             // NoteDetailScreen(noteId = noteId)
         }
     }
