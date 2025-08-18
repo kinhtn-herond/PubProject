@@ -5,7 +5,7 @@ import kotlinx.coroutines.flow.Flow
 interface AppDataStore {
     var isFirstOpenApp: Boolean
     val onboardingCompleted: Flow<Boolean>
-    suspend fun saveFirstOpenStatus(isFirstOpen: Boolean)
+    suspend fun saveOnboardingCompleted(completed: Boolean)
 
     val isLanguageSelected: Flow<Boolean>
     suspend fun setLanguageSelected(isLanguageSelected: Boolean)

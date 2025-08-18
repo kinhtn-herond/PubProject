@@ -8,7 +8,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.xt.baseproject.presentation.feature_language.LanguageScreen
-import com.xt.baseproject.presentation.feature_onboarding.OnboardingScreen
+import com.xt.baseproject.presentation.feature_onboarding.OnboardingRoute
 
 @Composable
 fun AppNavHost(
@@ -18,7 +18,7 @@ fun AppNavHost(
 ) {
     NavHost(
         navController = navController,
-        startDestination = startDestination, // Use the type-safe route
+        startDestination = startDestination,
         modifier = modifier
     ) {
         composable(route = AppDestination.Language.route) {
@@ -34,7 +34,7 @@ fun AppNavHost(
         }
 
         composable(route = AppDestination.Onboarding.route) {
-            OnboardingScreen(
+            OnboardingRoute(
                 onFinished = {
                     // After onboarding, navigate to the main screen
                     navController.navigate(AppDestination.NotesList.route) {

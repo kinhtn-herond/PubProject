@@ -7,10 +7,7 @@ import com.xt.baseproject.data.local.datastore.PrefKeys.ONBOARDING_COMPLETED
 import com.xt.baseproject.data.local.datastore.PrefKeys.SELECTED_LANGUAGE
 import com.xt.baseproject.domain.datastore.AppDataStore
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.runBlocking
 import javax.inject.Inject
 
 class AppDataStoreImpl
@@ -28,8 +25,8 @@ constructor(
     override val onboardingCompleted: Flow<Boolean>
         get() = prefDataStore.flow(key = ONBOARDING_COMPLETED).map { it ?: false }
 
-    override suspend fun saveFirstOpenStatus(isFirstOpen: Boolean) {
-        prefDataStore.setValue(key = ONBOARDING_COMPLETED, isFirstOpen)
+    override suspend fun saveOnboardingCompleted(completed: Boolean) {
+        prefDataStore.setValue(key = ONBOARDING_COMPLETED, completed)
     }
 
     override val isLanguageSelected: Flow<Boolean>
