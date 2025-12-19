@@ -1,5 +1,6 @@
 package com.xt.baseproject.presentation.feature_onboarding
 
+import androidx.compose.runtime.Stable
 import androidx.lifecycle.viewModelScope
 import com.xt.baseproject.R
 import com.xt.baseproject.common.base.BaseViewModel
@@ -8,6 +9,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+@Stable
 @HiltViewModel
 class OnboardingViewModel
 @Inject

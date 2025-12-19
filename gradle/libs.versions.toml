@@ -10,6 +10,8 @@ lifecycleRuntimeKtx = "2.9.2"
 activityCompose = "1.10.1"
 composeBom = "2025.07.00"
 navigationCompose = "2.9.3"
+mockk = "1.13.10"
+turbine = "1.1.0"
 room = "2.7.2"
 datastore = "1.1.7"
 hilt = "2.57"
@@ -95,6 +97,14 @@ androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-te
 androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
 androidx-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
 androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+
+# Unit Testing
+mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
+turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
+
+[bundles]
+unit-test = ["junit", "mockk", "kotlinx-coroutines-test", "turbine"]
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

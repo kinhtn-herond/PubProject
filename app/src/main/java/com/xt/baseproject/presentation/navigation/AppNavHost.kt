@@ -7,6 +7,7 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import com.xt.baseproject.presentation.feature_language.LanguageRoute
 import com.xt.baseproject.presentation.feature_language.LanguageScreen
 import com.xt.baseproject.presentation.feature_onboarding.OnboardingRoute
 
@@ -22,8 +23,8 @@ fun AppNavHost(
         modifier = modifier
     ) {
         composable(route = AppDestination.Language.route) {
-            LanguageScreen(
-                onLanguageChosen = {
+            LanguageRoute(
+                onNavigateNext = {
                     // After choosing a language, navigate to the Onboarding screen
                     navController.navigate(AppDestination.Onboarding.route) {
                         // Clear the language screen from the back stack

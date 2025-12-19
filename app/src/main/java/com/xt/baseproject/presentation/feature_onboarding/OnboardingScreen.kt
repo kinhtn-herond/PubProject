@@ -40,6 +40,15 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 
+/**
+ * A composable function that represents the onboarding route.
+ * It displays the onboarding screen based on the state provided by the [OnboardingViewModel].
+ * When the user finishes the onboarding process, it calls the [onFinished] callback.
+ *
+ * @param modifier The modifier for the composable function.
+ * @param viewModel The view model that provides the state and handles the user intents.
+ * @param onFinished The callback to be called when the user finishes the onboarding process.
+ */
 @Composable
 fun OnboardingRoute(
     modifier: Modifier = Modifier,
