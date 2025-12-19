@@ -13,10 +13,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.xt.baseproject.R
+import com.xt.baseproject.presentation.feature_language.LanguageScreen
+import com.xt.baseproject.presentation.feature_language.LanguageUiState
+import com.xt.baseproject.presentation.feature_language.preview.LanguagePreviewProvider
+import com.xt.baseproject.presentation.feature_splash.preview.SplashPreviewProvider
+import com.xt.baseproject.presentation.preview.DevicePreviews
+import com.xt.baseproject.presentation.preview.ThemePreviews
+import com.xt.baseproject.presentation.theme.BaseProjectTheme
 import kotlinx.coroutines.flow.collectLatest
 import timber.log.Timber
 
@@ -53,7 +61,7 @@ internal fun SplashScreen(
     ) {
         if (uiState.isLoading) {
             CircularProgressIndicator(
-                color = Color.White
+                color = Color.Red
             )
         } else {
             Image(
@@ -66,4 +74,17 @@ internal fun SplashScreen(
 
     }
 
+}
+
+@ThemePreviews
+@DevicePreviews
+@Composable
+fun SplashScreenPreview(
+    @PreviewParameter(SplashPreviewProvider::class) uiState: SplashUiState
+) {
+    BaseProjectTheme {
+        SplashScreen(
+            uiState = uiState,
+        )
+    }
 }
