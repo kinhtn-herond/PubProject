@@ -7,6 +7,10 @@ package com.xt.baseproject.presentation.navigation
 sealed interface AppDestination {
     val route: String
 
+    data object Splash : AppDestination {
+        override val route: String = "splash"
+    }
+
     data object Onboarding : AppDestination {
         override val route: String = "onboarding"
     }

@@ -10,6 +10,7 @@ import androidx.navigation.navArgument
 import com.xt.baseproject.presentation.feature_language.LanguageRoute
 import com.xt.baseproject.presentation.feature_language.LanguageScreen
 import com.xt.baseproject.presentation.feature_onboarding.OnboardingRoute
+import com.xt.baseproject.presentation.feature_splash.SplashRoute
 
 @Composable
 fun AppNavHost(
@@ -22,6 +23,15 @@ fun AppNavHost(
         startDestination = startDestination,
         modifier = modifier
     ) {
+        composable(route = AppDestination.Splash.route) {
+            SplashRoute(
+                onNavigateNext = { targetRoute ->
+                    navController.navigate(route = targetRoute) {
+                        popUpTo(AppDestination.Splash.route) { inclusive = true }
+                    }
+                },
+            )
+        }
         composable(route = AppDestination.Language.route) {
             LanguageRoute(
                 onNavigateNext = {
