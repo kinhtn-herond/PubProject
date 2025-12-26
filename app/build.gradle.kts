@@ -116,6 +116,9 @@ dependencies {
     //Splash
     implementation(libs.core.splashscreen)
 
+    //LeakCanary
+    implementation(libs.leakcanary)
+
     // Testing
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

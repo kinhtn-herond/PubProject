@@ -1,6 +1,7 @@
 package com.xt.baseproject.presentation.feature_onboarding
 
 import androidx.annotation.DrawableRes
+import androidx.compose.runtime.Immutable
 
 /**
  * A data class to hold the content for a single onboarding page.
@@ -18,6 +19,7 @@ data class OnboardingPage(
  * Represents the entire state of the Onboarding screen.
  * @property pages The list of pages to be displayed in the pager.
  */
+@Immutable
 data class OnboardingState(
     val pages: List<OnboardingPage> = emptyList()
 )

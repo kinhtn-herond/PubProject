@@ -1,7 +1,6 @@
 package com.xt.baseproject.presentation.feature_splash
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
@@ -18,9 +17,6 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.xt.baseproject.R
-import com.xt.baseproject.presentation.feature_language.LanguageScreen
-import com.xt.baseproject.presentation.feature_language.LanguageUiState
-import com.xt.baseproject.presentation.feature_language.preview.LanguagePreviewProvider
 import com.xt.baseproject.presentation.feature_splash.preview.SplashPreviewProvider
 import com.xt.baseproject.presentation.preview.DevicePreviews
 import com.xt.baseproject.presentation.preview.ThemePreviews
