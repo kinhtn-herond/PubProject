@@ -9,6 +9,7 @@ import androidx.compose.runtime.Immutable
  * @property title The main title text of the page.
  * @property description The descriptive text for the page.
  */
+@Immutable
 data class OnboardingPage(
     @DrawableRes val imageRes: Int,
     val title: String,
@@ -21,7 +22,7 @@ data class OnboardingPage(
  */
 @Immutable
 data class OnboardingState(
-    val pages: List<OnboardingPage> = emptyList()
+    val pages: List<OnboardingPage> = emptyList(),
 )
 
 /**

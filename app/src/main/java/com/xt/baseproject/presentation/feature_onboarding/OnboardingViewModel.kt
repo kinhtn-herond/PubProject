@@ -1,6 +1,5 @@
 package com.xt.baseproject.presentation.feature_onboarding
 
-import androidx.compose.runtime.Stable
 import androidx.lifecycle.viewModelScope
 import com.xt.baseproject.R
 import com.xt.baseproject.common.base.BaseViewModel
@@ -9,7 +8,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-@Stable
 @HiltViewModel
 class OnboardingViewModel
 @Inject
@@ -23,10 +21,6 @@ constructor(
         }
     }
 
-    /**
-     * Overrides the abstract method from BaseViewModel.
-     * This is the single entry point for handling all user intents for this screen.
-     */
     override fun handleIntent(intent: OnboardingIntent) {
         when (intent) {
             is OnboardingIntent.GetStartedClicked -> {
